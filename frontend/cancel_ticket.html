@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cancel Ticket - Railway Reservation</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="brand-name">Indian Railways</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="search_train.html">Search Trains</a></li>
+                <li><a href="book_ticket.html">Book Ticket</a></li>
+                <li><a href="cancel_ticket.html" class="active">Cancel Ticket</a></li>
+                <li><a href="status.html">Check Status</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Cancel Ticket</h1>
+            <p>Enter your PNR number to cancel your booking</p>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <div class="container">
+            <div class="form-card">
+                <div class="info-box warning">
+                    <strong>⚠️ Cancellation Policy:</strong>
+                    <ul>
+                        <li>Cancellation charges may apply based on time before departure</li>
+                        <li>Refund will be processed within 7-10 working days</li>
+                        <li>AC classes: Up to 50% refund if cancelled 48 hours before</li>
+                        <li>Sleeper: Up to 50% refund if cancelled 24 hours before</li>
+                    </ul>
+                </div>
+
+                <form id="cancelForm" method="POST" action="app/cancel_ticket.php">
+                    <div class="form-group">
+                        <label for="pnr">PNR Number</label>
+                        <input type="text" id="pnr" name="pnr" required placeholder="Enter 10-digit PNR" maxlength="10">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Registered Phone Number</label>
+                        <input type="tel" id="phone" name="phone" required placeholder="For verification">
+                    </div>
+                    <div class="form-group">
+                        <label for="reason">Reason for Cancellation (Optional)</label>
+                        <textarea id="reason" name="reason" rows="3" placeholder="Please share your reason"></textarea>
+                    </div>
+                    <div class="form-group checkbox-group">
+                        <input type="checkbox" id="confirm" name="confirm" required>
+                        <label for="confirm">I understand the cancellation policy and wish to proceed</label>
+                    </div>
+                    <button type="submit" class="btn btn-danger btn-large">Cancel Ticket</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Indian Railways. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>

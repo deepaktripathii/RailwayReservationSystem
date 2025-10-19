@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Check Status - Railway Reservation</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <span class="brand-name">Indian Railways</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="search_train.html">Search Trains</a></li>
+                <li><a href="book_ticket.html">Book Ticket</a></li>
+                <li><a href="cancel_ticket.html">Cancel Ticket</a></li>
+                <li><a href="status.html" class="active">Check Status</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section class="page-header">
+        <div class="container">
+            <h1>Check Booking Status</h1>
+            <p>Track your reservation using PNR number</p>
+        </div>
+    </section>
+
+    <section class="form-section">
+        <div class="container">
+            <div class="form-card">
+                <form id="statusForm" method="POST" action="app/status_check.php">
+                    <div class="form-group">
+                        <label for="pnr">PNR Number</label>
+                        <input type="text" id="pnr" name="pnr" required placeholder="Enter 10-digit PNR" maxlength="10">
+                        <small>Your PNR number was sent to your registered email and phone</small>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-large">Check Status</button>
+                </form>
+            </div>
+
+            <div id="statusResult" class="status-result"></div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2025 Indian Railways. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
